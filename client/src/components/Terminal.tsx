@@ -27,15 +27,33 @@ export default function Terminal() {
 
   useEffect(() => {
     const bootMessage = `
- ____        _           _   ____        _       _ 
-|  _ \\ __ _| |__  _   _| | / ___|  __ _(_)_ __ (_)
-| |_) / _\` | '_ \\| | | | | \\___ \\ / _\` | | '_ \\| |
-|  _ < (_| | | | | |_| | |  ___) | (_| | | | | | |
-|_| \\_\\__,_|_| |_|\\__,_|_| |____/ \\__,_|_|_| |_|_|
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║   ██████╗  █████╗ ██╗  ██╗██╗   ██╗██╗                        ║
+║   ██╔══██╗██╔══██╗██║  ██║██║   ██║██║                        ║
+║   ██████╔╝███████║███████║██║   ██║██║                        ║
+║   ██╔══██╗██╔══██║██╔══██║██║   ██║██║                        ║
+║   ██║  ██║██║  ██║██║  ██║╚██████╔╝███████╗                   ║
+║   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝                   ║
+║                                                                ║
+║   ███████╗ █████╗ ██╗███╗   ██╗██╗                            ║
+║   ██╔════╝██╔══██╗██║████╗  ██║██║                            ║
+║   ███████╗███████║██║██╔██╗ ██║██║                            ║
+║   ╚════██║██╔══██║██║██║╚██╗██║██║                            ║
+║   ███████║██║  ██║██║██║ ╚████║██║                            ║
+║   ╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚═╝                            ║
+║                                                                ║
+╠════════════════════════════════════════════════════════════════╣
+║   Software Engineer | Backend Developer                        ║
+║   ${terminalData.location.padEnd(58)}║
+╚════════════════════════════════════════════════════════════════╝
 
-${terminalData.title} | ${terminalData.location}
+[*] Initializing terminal...
+[*] Loading modules...
+[✓] System ready.
 
-Type 'help' to see available commands.`;
+Type 'help' to see available commands.
+`;
     
     let index = 0;
     
@@ -43,16 +61,16 @@ Type 'help' to see available commands.`;
       if (index < bootMessage.length) {
         setBootText(bootMessage.slice(0, index + 1));
         index++;
-        setTimeout(typeBootSequence, 8);
+        setTimeout(typeBootSequence, 3);
       } else {
         setTimeout(() => {
           setShowBootSequence(false);
           inputRef.current?.focus();
-        }, 500);
+        }, 400);
       }
     };
 
-    setTimeout(typeBootSequence, 300);
+    setTimeout(typeBootSequence, 200);
   }, []);
 
   useEffect(() => {
@@ -123,30 +141,27 @@ Type 'help' to see available commands.`;
     inputRef.current?.focus();
   };
 
-  const Prompt = ({ showCursor = false }: { showCursor?: boolean }) => (
-    <span className="inline-flex items-center flex-wrap">
-      <span className="text-terminal-green font-bold">{terminalData.username}</span>
+  const Prompt = () => (
+    <span className="inline-flex items-center">
+      <span className="text-terminal-green">{terminalData.username}</span>
       <span className="text-muted-foreground">@</span>
-      <span className="text-terminal-cyan font-bold">portfolio</span>
+      <span className="text-terminal-cyan">portfolio</span>
       <span className="text-muted-foreground">:</span>
       <span className="text-terminal-amber">~</span>
-      <span className="text-white/90 ml-1">$</span>
-      {showCursor && <span className="cursor-blink inline-block w-2.5 h-5 bg-terminal-green ml-1" />}
+      <span className="text-white/80">$</span>
     </span>
   );
 
   if (showBootSequence) {
     return (
       <div 
-        className="min-h-screen w-full bg-background p-4 md:p-8 overflow-hidden"
+        className="min-h-screen w-full bg-background p-3 md:p-4 overflow-hidden"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
-        <div className="max-w-6xl mx-auto">
-          <pre className="text-terminal-green text-xs sm:text-sm md:text-base leading-tight whitespace-pre font-mono">
-            {bootText}
-            <span className="cursor-blink inline-block w-2.5 h-5 bg-terminal-green ml-0.5 align-middle" />
-          </pre>
-        </div>
+        <pre className="text-terminal-green text-xs leading-tight whitespace-pre font-mono">
+          {bootText}
+          <span className="cursor-blink inline-block w-2 h-3 bg-terminal-green ml-0.5" />
+        </pre>
       </div>
     );
   }
@@ -154,7 +169,7 @@ Type 'help' to see available commands.`;
   return (
     <div 
       ref={terminalRef}
-      className="min-h-screen w-full bg-background p-4 md:p-8 overflow-y-auto cursor-text"
+      className="min-h-screen w-full bg-background p-3 md:p-4 overflow-y-auto cursor-text"
       onClick={handleTerminalClick}
       style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       data-testid="terminal-output"
@@ -163,71 +178,76 @@ Type 'help' to see available commands.`;
         div::-webkit-scrollbar { display: none; }
       `}</style>
       
-      <div className="max-w-6xl mx-auto space-y-4">
-        <div className="mb-6">
-          <pre className="text-terminal-green text-xs sm:text-sm leading-tight whitespace-pre font-mono opacity-60">
-{` ____        _           _   ____        _       _ 
-|  _ \\ __ _| |__  _   _| | / ___|  __ _(_)_ __ (_)
-| |_) / _\` | '_ \\| | | | | \\___ \\ / _\` | | '_ \\| |
-|  _ < (_| | | | | |_| | |  ___) | (_| | | | | | |
-|_| \\_\\__,_|_| |_|\\__,_|_| |____/ \\__,_|_|_| |_|_|`}
+      <div className="w-full space-y-3">
+        <div className="mb-4 opacity-50">
+          <pre className="text-terminal-green text-xs leading-tight whitespace-pre font-mono">
+{`╔════════════════════════════════════════════════════════════════╗
+║   ██████╗  █████╗ ██╗  ██╗██╗   ██╗██╗                        ║
+║   ██╔══██╗██╔══██╗██║  ██║██║   ██║██║                        ║
+║   ██████╔╝███████║███████║██║   ██║██║                        ║
+║   ██╔══██╗██╔══██║██╔══██║██║   ██║██║                        ║
+║   ██║  ██║██║  ██║██║  ██║╚██████╔╝███████╗                   ║
+║   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝                   ║
+║   ███████╗ █████╗ ██╗███╗   ██╗██╗                            ║
+║   ██╔════╝██╔══██╗██║████╗  ██║██║                            ║
+║   ███████╗███████║██║██╔██╗ ██║██║                            ║
+║   ╚════██║██╔══██║██║██║╚██╗██║██║                            ║
+║   ███████║██║  ██║██║██║ ╚████║██║                            ║
+║   ╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚═╝                            ║
+╠════════════════════════════════════════════════════════════════╣
+║   Software Engineer | Backend Developer                        ║
+║   ${terminalData.location.padEnd(58)}║
+╚════════════════════════════════════════════════════════════════╝`}
           </pre>
-          <p className="text-muted-foreground text-sm mt-2">
-            {terminalData.title} | {terminalData.location}
-          </p>
-          <p className="text-foreground/80 text-sm mt-1">
+          <p className="text-terminal-green/70 text-xs mt-2">
             Type <span className="text-terminal-amber">'help'</span> to see available commands.
           </p>
-          <div className="mt-4 h-px bg-gradient-to-r from-terminal-green/50 via-terminal-cyan/30 to-transparent" />
         </div>
 
         {history.map((entry, entryIndex) => (
-          <div key={entry.timestamp} className="space-y-2">
-            <div className="flex items-start gap-2 text-sm md:text-base flex-wrap">
+          <div key={entry.timestamp} className="space-y-1">
+            <div className="flex items-center gap-1 text-xs">
               <Prompt />
-              <span className="text-foreground ml-2" data-testid={`command-${entryIndex}`}>{entry.command}</span>
+              <span className="text-foreground ml-1" data-testid={`command-${entryIndex}`}>{entry.command}</span>
             </div>
             
             {entry.outputs.length > 0 && (
-              <div className="pl-0 md:pl-2 space-y-1 text-sm md:text-base leading-relaxed">
+              <div className="space-y-0 text-xs leading-relaxed font-mono">
                 {entry.outputs.map((output, outputIndex) => {
                   if (output.type === "header") {
                     return (
-                      <div key={outputIndex} className="text-terminal-amber font-bold tracking-wider text-base md:text-lg mt-1">
+                      <div key={outputIndex} className="text-terminal-amber whitespace-pre">
                         {output.content}
                       </div>
                     );
                   }
                   
-                  if (output.type === "divider") {
+                  if (output.type === "subheader") {
                     return (
-                      <div key={outputIndex} className="h-px bg-gradient-to-r from-terminal-amber/50 via-terminal-green/30 to-transparent w-64 my-1" />
+                      <div key={outputIndex} className="text-terminal-cyan whitespace-pre">
+                        {output.content}
+                      </div>
                     );
                   }
                   
                   if (output.type === "link") {
                     return (
-                      <div key={outputIndex} className="group">
-                        <a
-                          href={output.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-terminal-cyan hover:text-terminal-cyan/80 hover:underline underline-offset-2 transition-colors"
-                          data-testid={`link-${output.href}`}
-                        >
-                          {output.content}
-                          <span className="opacity-0 group-hover:opacity-100 transition-opacity ml-2 text-xs">
-                            [opens in new tab]
-                          </span>
-                        </a>
-                      </div>
+                      <a
+                        key={outputIndex}
+                        href={output.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-terminal-cyan hover:text-terminal-green hover:underline underline-offset-2 transition-colors whitespace-pre"
+                        data-testid={`link-${output.href}`}
+                      >
+                        {output.content}
+                      </a>
                     );
                   }
                   
                   if (output.type === "error") {
                     return (
-                      <div key={outputIndex} className="text-destructive flex items-center gap-2" data-testid="text-error">
-                        <span className="text-destructive/80">{'>'}</span>
+                      <div key={outputIndex} className="text-destructive" data-testid="text-error">
                         {output.content}
                       </div>
                     );
@@ -245,14 +265,10 @@ Type 'help' to see available commands.`;
                 })}
               </div>
             )}
-            
-            {entry.outputs.length > 0 && (
-              <div className="h-px bg-gradient-to-r from-border/30 to-transparent mt-3" />
-            )}
           </div>
         ))}
         
-        <form onSubmit={handleSubmit} className="flex items-center gap-2 text-sm md:text-base pt-2">
+        <form onSubmit={handleSubmit} className="flex items-center gap-1 text-xs pt-1">
           <Prompt />
           <input
             ref={inputRef}
@@ -260,7 +276,7 @@ Type 'help' to see available commands.`;
             value={currentInput}
             onChange={(e) => setCurrentInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="flex-1 bg-transparent outline-none text-foreground caret-terminal-green ml-2 min-w-0"
+            className="flex-1 bg-transparent outline-none text-foreground caret-terminal-green ml-1 min-w-0 text-xs"
             disabled={isTyping}
             autoFocus
             spellCheck={false}
@@ -268,10 +284,10 @@ Type 'help' to see available commands.`;
             autoCapitalize="off"
             data-testid="input-command"
           />
-          {!currentInput && <span className="cursor-blink inline-block w-2.5 h-5 bg-terminal-green" />}
+          {!currentInput && <span className="cursor-blink inline-block w-2 h-3 bg-terminal-green" />}
         </form>
         
-        <div className="h-32" />
+        <div className="h-24" />
       </div>
     </div>
   );
