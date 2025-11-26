@@ -16,6 +16,12 @@ export default {
         foreground: "hsl(var(--foreground) / <alpha-value>)",
         border: "hsl(var(--border) / <alpha-value>)",
         input: "hsl(var(--input) / <alpha-value>)",
+        terminal: {
+          green: "hsl(var(--terminal-green) / <alpha-value>)",
+          amber: "hsl(var(--terminal-amber) / <alpha-value>)",
+          cyan: "hsl(var(--terminal-cyan) / <alpha-value>)",
+          username: "hsl(var(--terminal-username) / <alpha-value>)",
+        },
         card: {
           DEFAULT: "hsl(var(--card) / <alpha-value>)",
           foreground: "hsl(var(--card-foreground) / <alpha-value>)",
