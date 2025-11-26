@@ -1,7 +1,7 @@
 import { terminalData } from "./terminalData";
 
 export interface CommandOutput {
-  type: "text" | "link" | "error";
+  type: "text" | "link" | "error" | "header" | "divider";
   content: string;
   href?: string;
 }
@@ -17,16 +17,20 @@ const commands: Record<string, Command> = {
     name: "help",
     description: "Display all available commands",
     execute: () => [
-      { type: "text", content: "Available commands:\n" },
-      { type: "text", content: "  help        - Display all available commands" },
-      { type: "text", content: "  bio         - Display my bio and summary" },
-      { type: "text", content: "  contact     - Show contact details and location" },
-      { type: "text", content: "  socials     - Show LinkedIn and GitHub links" },
-      { type: "text", content: "  experience  - Display professional experience" },
-      { type: "text", content: "  skills      - List technical skills" },
-      { type: "text", content: "  education   - Show education background" },
-      { type: "text", content: "  achievements- List key achievements" },
-      { type: "text", content: "  clear       - Clear the terminal screen" }
+      { type: "header", content: "AVAILABLE COMMANDS" },
+      { type: "divider", content: "" },
+      { type: "text", content: "" },
+      { type: "text", content: "  help         Display all available commands" },
+      { type: "text", content: "  bio          Display my bio and summary" },
+      { type: "text", content: "  contact      Show contact details and location" },
+      { type: "text", content: "  socials      Show LinkedIn and GitHub links" },
+      { type: "text", content: "  experience   Display professional experience" },
+      { type: "text", content: "  skills       List technical skills" },
+      { type: "text", content: "  education    Show education background" },
+      { type: "text", content: "  achievements List key achievements" },
+      { type: "text", content: "  clear        Clear the terminal screen" },
+      { type: "text", content: "" },
+      { type: "text", content: "  Tip: Use ↑ and ↓ arrows to navigate command history" }
     ]
   },
 
@@ -34,7 +38,10 @@ const commands: Record<string, Command> = {
     name: "bio",
     description: "Display my bio and summary",
     execute: () => [
-      { type: "text", content: `ABOUT ME\n\n${terminalData.bio}` }
+      { type: "header", content: "ABOUT ME" },
+      { type: "divider", content: "" },
+      { type: "text", content: "" },
+      { type: "text", content: `  ${terminalData.bio}` }
     ]
   },
 
@@ -42,11 +49,13 @@ const commands: Record<string, Command> = {
     name: "contact",
     description: "Show contact details and location",
     execute: () => [
-      { type: "text", content: "CONTACT INFORMATION\n" },
-      { type: "text", content: `Name:     ${terminalData.name}` },
-      { type: "text", content: `Email:    ${terminalData.email}` },
-      { type: "text", content: `Phone:    ${terminalData.phone}` },
-      { type: "text", content: `Location: ${terminalData.location}` }
+      { type: "header", content: "CONTACT INFORMATION" },
+      { type: "divider", content: "" },
+      { type: "text", content: "" },
+      { type: "text", content: `  Name      ${terminalData.name}` },
+      { type: "text", content: `  Email     ${terminalData.email}` },
+      { type: "text", content: `  Phone     ${terminalData.phone}` },
+      { type: "text", content: `  Location  ${terminalData.location}` }
     ]
   },
 
@@ -54,9 +63,11 @@ const commands: Record<string, Command> = {
     name: "socials",
     description: "Show LinkedIn and GitHub links",
     execute: () => [
-      { type: "text", content: "SOCIAL LINKS\n" },
-      { type: "link", content: `→ LinkedIn: ${terminalData.social.linkedin}`, href: terminalData.social.linkedin },
-      { type: "link", content: `→ GitHub:   ${terminalData.social.github}`, href: terminalData.social.github }
+      { type: "header", content: "SOCIAL LINKS" },
+      { type: "divider", content: "" },
+      { type: "text", content: "" },
+      { type: "link", content: `  LinkedIn  ${terminalData.social.linkedin}`, href: terminalData.social.linkedin },
+      { type: "link", content: `  GitHub    ${terminalData.social.github}`, href: terminalData.social.github }
     ]
   },
 
@@ -65,15 +76,25 @@ const commands: Record<string, Command> = {
     description: "Display professional experience",
     execute: () => {
       const output: CommandOutput[] = [
-        { type: "text", content: "WORK EXPERIENCE\n" }
+        { type: "header", content: "WORK EXPERIENCE" },
+        { type: "divider", content: "" },
+        { type: "text", content: "" }
       ];
 
       terminalData.experience.forEach((exp, index) => {
-        if (index > 0) output.push({ type: "text", content: "" });
-        output.push({ type: "text", content: `${exp.company} (${exp.location})` });
-        output.push({ type: "text", content: `${exp.position} | ${exp.duration}\n` });
+        if (index > 0) {
+          output.push({ type: "text", content: "" });
+          output.push({ type: "text", content: "  ─────────────────────────────────────────" });
+          output.push({ type: "text", content: "" });
+        }
+        
+        output.push({ type: "text", content: `  ${exp.company}` });
+        output.push({ type: "text", content: `  ${exp.position} | ${exp.duration}` });
+        output.push({ type: "text", content: `  ${exp.location}` });
+        output.push({ type: "text", content: "" });
+        
         exp.responsibilities.forEach(resp => {
-          output.push({ type: "text", content: `  • ${resp}` });
+          output.push({ type: "text", content: `    • ${resp}` });
         });
       });
 
@@ -84,13 +105,23 @@ const commands: Record<string, Command> = {
   skills: {
     name: "skills",
     description: "List technical skills",
-    execute: () => [
-      { type: "text", content: "TECHNICAL SKILLS\n" },
-      { type: "text", content: "Tech Stack:" },
-      { type: "text", content: `  ${terminalData.skills.techStack}\n` },
-      { type: "text", content: "Cloud & Core Skills:" },
-      { type: "text", content: `  ${terminalData.skills.cloudAndCore}` }
-    ]
+    execute: () => {
+      const techStackItems = terminalData.skills.techStack.split(", ");
+      const cloudItems = terminalData.skills.cloudAndCore.split(", ");
+      
+      return [
+        { type: "header", content: "TECHNICAL SKILLS" },
+        { type: "divider", content: "" },
+        { type: "text", content: "" },
+        { type: "text", content: "  Tech Stack:" },
+        { type: "text", content: `    ${techStackItems.slice(0, 6).join(" | ")}` },
+        { type: "text", content: `    ${techStackItems.slice(6, 12).join(" | ")}` },
+        { type: "text", content: `    ${techStackItems.slice(12).join(" | ")}` },
+        { type: "text", content: "" },
+        { type: "text", content: "  Cloud & Core:" },
+        { type: "text", content: `    ${cloudItems.join(" | ")}` }
+      ];
+    }
   },
 
   education: {
@@ -98,17 +129,21 @@ const commands: Record<string, Command> = {
     description: "Show education background",
     execute: () => {
       const output: CommandOutput[] = [
-        { type: "text", content: "EDUCATION\n" }
+        { type: "header", content: "EDUCATION" },
+        { type: "divider", content: "" },
+        { type: "text", content: "" }
       ];
 
       terminalData.education.forEach((edu, index) => {
-        if (index > 0) output.push({ type: "text", content: "" });
-        output.push({ type: "text", content: edu.institution });
+        if (index > 0) {
+          output.push({ type: "text", content: "" });
+        }
+        output.push({ type: "text", content: `  ${edu.institution}` });
         output.push({ 
           type: "text", 
           content: edu.grade 
-            ? `${edu.degree} | ${edu.grade} | ${edu.year}` 
-            : `${edu.degree} | ${edu.year}` 
+            ? `    ${edu.degree} | ${edu.grade} | ${edu.year}` 
+            : `    ${edu.degree} | ${edu.year}` 
         });
       });
 
@@ -121,11 +156,13 @@ const commands: Record<string, Command> = {
     description: "List key achievements",
     execute: () => {
       const output: CommandOutput[] = [
-        { type: "text", content: "KEY ACHIEVEMENTS\n" }
+        { type: "header", content: "KEY ACHIEVEMENTS" },
+        { type: "divider", content: "" },
+        { type: "text", content: "" }
       ];
 
-      terminalData.achievements.forEach(achievement => {
-        output.push({ type: "text", content: `  • ${achievement}` });
+      terminalData.achievements.forEach((achievement, index) => {
+        output.push({ type: "text", content: `  [${String(index + 1).padStart(2, '0')}] ${achievement}` });
       });
 
       return output;
