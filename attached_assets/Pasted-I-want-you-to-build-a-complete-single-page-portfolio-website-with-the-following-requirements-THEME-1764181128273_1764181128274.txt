@@ -1,0 +1,75 @@
+I want you to build a complete single-page portfolio website with the following requirements.
+
+THEME AND UI REQUIREMENTS
+• Entire website must look like a Bash terminal UI.
+• Use "rahulsaini@portfolio:~$" style prompt.
+• Default username must be: rahulsaini
+• When the website loads initially, show:
+      Rahul Saini
+      Software Engineer
+  exactly as a terminal would print output.
+
+• Terminal must accept commands that mimic a real CLI.
+• Smooth typing animation for commands and outputs.
+• Use a clean, modern terminal color scheme (dark background, green or amber text).
+• The UI should have smooth transitions and subtle animations.
+• Must be responsive for mobile and desktop.
+
+FUNCTIONAL REQUIREMENTS
+Terminal should support the following commands:
+
+1. help
+   - Prints list of all available commands.
+
+2. bio
+   - Prints my full bio using content from the resume.
+
+3. contact
+   - Print my contact details and location.
+
+4. socials
+   - Show LinkedIn and GitHub as clickable hyperlinks opening in a new tab.
+
+5. experience
+   - Show my professional experience in a clean and readable terminal-style format.
+
+6. skills
+   - Print all my skills from the resume.
+
+7. education
+   - List my education details.
+
+8. achievements
+   - List my achievements.
+
+9. clear
+   - Clears the terminal.
+
+10. error handling
+   - For unsupported commands, show:
+     "command not found: <user input>"
+
+CODE ARCHITECTURE REQUIREMENTS
+• Code must be clean, modular, and well-structured.
+• Maintainable and easy to extend with new commands.
+• Separate logic into:
+     - index.html
+     - styles.css
+     - script.js
+     - data.js (all text and resume content)
+• Use a command registry so new commands can be added easily.
+• Include smooth typing effects for printed output.
+• Must handle:
+     - blank input
+     - repeated commands
+     - auto-scroll for long output
+     - mobile keyboard behavior
+
+USE THIS RESUME CONTENT
+My resume is added as an attachment in Replit for reference. Use the content from the attached resume file to populate all commands.
+
+FINAL EXPECTATION
+• Deliver the complete website code.
+• It should run as-is on Replit.
+• Include all animations, styles, hyperlinks, and command handling.
+• Terminal must feel smooth and realistic.
