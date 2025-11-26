@@ -35,6 +35,7 @@ const commands: Record<string, Command> = {
       ...createHeader("AVAILABLE COMMANDS"),
       { type: "text", content: "" },
       { type: "text", content: "  help .............. Display all available commands" },
+      { type: "text", content: "  all ............... Print complete portfolio" },
       { type: "text", content: "  bio ............... Display my bio and summary" },
       { type: "text", content: "  contact ........... Show contact details and location" },
       { type: "text", content: "  socials ........... Show LinkedIn and GitHub links" },
@@ -182,6 +183,47 @@ const commands: Record<string, Command> = {
       
       output.push({ type: "text", content: "  ╰" + "─".repeat(60) + "╯" });
 
+      return output;
+    }
+  },
+
+  all: {
+    name: "all",
+    description: "Print complete portfolio",
+    execute: () => {
+      const output: CommandOutput[] = [];
+      
+      output.push(...commands.bio.execute());
+      output.push({ type: "text", content: "" });
+      output.push({ type: "text", content: "" });
+      
+      output.push(...commands.contact.execute());
+      output.push({ type: "text", content: "" });
+      output.push({ type: "text", content: "" });
+      
+      output.push(...commands.socials.execute());
+      output.push({ type: "text", content: "" });
+      output.push({ type: "text", content: "" });
+      
+      output.push(...commands.experience.execute());
+      output.push({ type: "text", content: "" });
+      output.push({ type: "text", content: "" });
+      
+      output.push(...commands.skills.execute());
+      output.push({ type: "text", content: "" });
+      output.push({ type: "text", content: "" });
+      
+      output.push(...commands.education.execute());
+      output.push({ type: "text", content: "" });
+      output.push({ type: "text", content: "" });
+      
+      output.push(...commands.achievements.execute());
+      output.push({ type: "text", content: "" });
+      output.push({ type: "text", content: "═".repeat(52) });
+      output.push({ type: "text", content: "  Thank you for viewing my portfolio!" });
+      output.push({ type: "text", content: "  Feel free to reach out via contact or socials." });
+      output.push({ type: "text", content: "═".repeat(52) });
+      
       return output;
     }
   },

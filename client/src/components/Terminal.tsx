@@ -175,7 +175,8 @@ Type 'help' to see available commands.
       data-testid="terminal-output"
     >
       <style>{`
-        div::-webkit-scrollbar { display: none; }
+        *::-webkit-scrollbar { display: none; }
+        * { scrollbar-width: none; -ms-overflow-style: none; }
       `}</style>
       
       <div className="w-full space-y-3">
@@ -284,7 +285,6 @@ Type 'help' to see available commands.
             autoCapitalize="off"
             data-testid="input-command"
           />
-          {!currentInput && <span className="cursor-blink inline-block w-2 h-3 bg-terminal-green" />}
         </form>
         
         <div className="h-24" />
